@@ -184,7 +184,11 @@ with st.sidebar:
     
     st.markdown("---")
     st.header("🖼️ Branding")
-    logo_file = st.file_uploader("Upload Company Logo (PNG/JPG)", type=['png', 'jpg', 'jpeg'])
+    use_gif_logo = st.toggle("Use Animated GIF Logo", value=False)
+    if use_gif_logo:
+        logo_file = st.file_uploader("Upload GIF Logo", type=['gif'])
+    else:
+        logo_file = st.file_uploader("Upload Company Logo (PNG/JPG)", type=['png', 'jpg', 'jpeg'])
 
 # Main Content
 st.markdown('<div class="main-header">Mass Mailer</div>', unsafe_allow_html=True)
